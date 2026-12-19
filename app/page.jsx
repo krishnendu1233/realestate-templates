@@ -1,9 +1,13 @@
 "use client";
 
-import PreviewBox from "@/components/PreviewBox";
+import { useState } from "react";
+import RotatingSpecBox, { WEBSITE_TYPES } from "@/components/RotatingSpecBox";
+import OrderCtaModal from "@/components/OrderCtaModal";
 import { HERO_COPY } from "@/data/webinfo";
 
 export default function Page() {
+  const [activeType, setActiveType] = useState(WEBSITE_TYPES[0]);
+
   return (
     <main className="min-h-screen bg-[#050606] px-6 py-16 text-[#f4f4f5]">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
@@ -34,15 +38,20 @@ export default function Page() {
           </p>
         </div>
 
-        <PreviewBox
-          title="R1 — Broker Listing Page"
-          summary="Show your properties in one link—get serious calls instead of endless forwards."
-          type="Listing Page"
-          page="5 Pages"
-          price="₹10,000"
-          demoHref="/r1"
-          orderHref="/order"
-        />
+        <div className="space-y-3">
+          <RotatingSpecBox
+            items={WEBSITE_TYPES}
+            intervalMs={2000}
+            onSelectType={setActiveType}
+          />
+          <OrderCtaModal
+            label={`Order ${activeType.id.toUpperCase()}`}
+            packageName={activeType.title}
+            basePrice={activeType.basePrice}
+            whatsappNumber="916296845688"
+            className="w-full sm:w-auto"
+          />
+        </div>
       </div>
     </main>
   );
