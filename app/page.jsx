@@ -6,11 +6,7 @@ import { HERO_COPY } from "@/data/webinfo";
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#050606] px-6 py-16 text-[#f4f4f5]">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#39ff14]">
-            Real-Estate Web Service
-          </p>
+      <div
           <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
             {HERO_COPY.title}
           </h1>
