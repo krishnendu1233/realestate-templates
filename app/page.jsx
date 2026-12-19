@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X, Plus, Minus, ExternalLink, MessageCircle, Lock } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '919XXXXXXXXX'; // Replace with your number later
+const WHATSAPP_NUMBER = '919XXXXXXXXX'; // Replace with your number
 
 const TEMPLATES = [
   {
@@ -13,7 +13,7 @@ const TEMPLATES = [
     tagline: 'Trust bio, local areas & WhatsApp leads',
     basePrice: 10000,
     basePages: 4,
-    href: '/realestate',
+    href: '/r1',
     status: 'live',
     accent: 'from-green-400 to-emerald-500',
     features: ['4 Core Pages Included', 'Floating WhatsApp Lead Button', 'Mobile-First Fast Loading'],
@@ -65,12 +65,12 @@ export default function VaultHome() {
 
   const extraCost = extraPages * 2000;
   const totalPrice = selected ? selected.basePrice + extraCost : 0;
-
   const formatINR = (num) => '₹' + num.toLocaleString('en-IN');
 
   const getWhatsAppUrl = () => {
     if (!selected) return '#';
-    const msg = `Hi! I'm interested in the *${selected.code} - ${selected.name}* website.\n` +
+    const msg =
+      `Hi! I'm interested in the *${selected.code} - ${selected.name}* website.\n` +
       `• Base Price (${selected.basePages} pages): ${formatINR(selected.basePrice)}\n` +
       `• Extra Pages: ${extraPages} (${formatINR(extraCost)})\n` +
       `• *Estimated Total: ${formatINR(totalPrice)}*`;
@@ -98,7 +98,6 @@ export default function VaultHome() {
           </button>
         </div>
 
-        {/* Dropdown Menu */}
         {menuOpen && (
           <div className="border-t border-white/10 bg-zinc-950 px-4 py-4 space-y-3 text-sm">
             <a href="#templates" onClick={() => setMenuOpen(false)} className="block text-zinc-300 hover:text-green-400">
@@ -116,7 +115,7 @@ export default function VaultHome() {
         )}
       </header>
 
-      {/* Hero */}
+      {/* Main Content */}
       <main id="templates" className="max-w-3xl mx-auto px-4 pt-10 pb-20">
         <div className="mb-8">
           <span className="inline-block text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full border border-green-400/40 text-green-400 bg-green-400/10 mb-3">
@@ -141,7 +140,6 @@ export default function VaultHome() {
               onClick={() => openCard(item)}
               className="group text-left relative rounded-2xl border border-white/15 bg-zinc-950 p-3.5 sm:p-5 hover:border-cyan-400/70 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
             >
-              {/* Top Row: Code & Status */}
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm sm:text-base font-extrabold tracking-wide text-white">
@@ -158,7 +156,6 @@ export default function VaultHome() {
                   )}
                 </div>
 
-                {/* Preview Box */}
                 <div className={`h-20 sm:h-28 rounded-xl bg-gradient-to-br ${item.accent} p-[1px] mb-3`}>
                   <div className="h-full w-full rounded-[11px] bg-black/90 flex flex-col items-center justify-center px-2 text-center">
                     <span className="text-xs sm:text-sm font-semibold text-white">
@@ -171,7 +168,6 @@ export default function VaultHome() {
                 </div>
               </div>
 
-              {/* Bottom Row: Tap to see & Price */}
               <div className="pt-2 border-t border-white/10 flex items-end justify-between">
                 <div>
                   <p className="text-[11px] text-cyan-400 group-hover:text-green-400 transition font-medium">
@@ -192,7 +188,6 @@ export default function VaultHome() {
       {selected && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div className="w-full sm:max-w-md bg-zinc-950 border-t sm:border border-cyan-400/40 rounded-t-3xl sm:rounded-2xl p-6 shadow-[0_0_40px_rgba(34,211,238,0.15)]">
-            {/* Modal Header */}
             <div className="flex items-start justify-between mb-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -216,7 +211,6 @@ export default function VaultHome() {
               </button>
             </div>
 
-            {/* Included Features */}
             <ul className="space-y-1.5 mb-5 text-xs text-zinc-300">
               {selected.features.map((f) => (
                 <li key={f} className="flex items-center gap-2">
@@ -226,7 +220,6 @@ export default function VaultHome() {
               ))}
             </ul>
 
-            {/* Extra Pages Adder (+₹2K per page) */}
             <div className="rounded-xl bg-black border border-white/15 p-4 mb-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
@@ -250,7 +243,6 @@ export default function VaultHome() {
                 </div>
               </div>
 
-              {/* Price Breakdown */}
               <div className="border-t border-white/10 pt-3 space-y-1.5 text-xs">
                 <div className="flex justify-between text-zinc-400">
                   <span>Base Package ({selected.basePages} pages)</span>
@@ -269,7 +261,6 @@ export default function VaultHome() {
               </div>
             </div>
 
-            {/* Action Buttons */}
             <div className="grid grid-cols-2 gap-3">
               {selected.status === 'live' ? (
                 <Link
