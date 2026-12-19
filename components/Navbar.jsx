@@ -12,7 +12,7 @@ export default function Navbar() {
           <Link href="/r1" className="hover:text-emerald-700">Home</Link>
           <Link href="/r1/properties" className="hover:text-emerald-700">Listings</Link>
           <Link href="/r1/about" className="hover:text-emerald-700">About</Link>
-          <Link href="/contact" className="hover:text-emerald-700">Contact</Link>
+          <Link href="/r1/contact" className="hover:text-emerald-700">Contact</Link>
         </div>
       </div>
     </nav>
