@@ -35,9 +35,9 @@ export default function Page() {
         </div>
 
         <PreviewBox
-          title="R1 — Agent & Listing Vault"
-          summary="Built for property showcases, inquiry capture, and fast 7-day launch."
-          type="Simple Real Estate"
+          title="R1 — Broker Listing Page"
+          summary="Show your properties in one link—get serious calls instead of endless forwards."
+          type="Listing Page"
           page="5 Pages"
           price="₹10,000"
           demoHref="/r1"
