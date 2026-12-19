@@ -1,19 +1,36 @@
 "use client";
 
+import PreviewBox from "@/components/PreviewBox";
 import { HERO_COPY } from "@/data/webinfo";
 
-export default function Hero() {
+export default function Page() {
   return (
-    <section className="min-h-screen bg-[#050606] text-[#f4f4f5] py-24 px-6">
-      <div className="mx-auto max-w-4xl">
-        <h1 className="mt-4 text-4xl sm:text-6xl font-semibold tracking-tight">
-          {HERO_COPY.title}
-        </h1>
+    <main className="min-h-screen bg-[#050606] px-6 py-16 text-[#f4f4f5]">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#39ff14]">
+            Real-Estate Web Service
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+            {HERO_COPY.title}
+          </h1>
+          <p className="mt-4 text-base text-zinc-400">
+            {HERO_COPY.subtitle}
+          </p>
+        </div>
 
-        <p className="mt-4 max-w-2xl text-base sm:text-lg text-zinc-400">
-          {HERO_COPY.subtitle}
-        </p>
+        <PreviewBox
+          title="R1 — Agent & Listing Vault"
+          summary="Built for property showcases, inquiry capture, and fast 7-day launch."
+          imageUrl="/previews/r1.png"
+          imageAlt="R1 real estate template preview"
+          type="Real Estate"
+          page="3 Pages"
+          price="$599"
+          demoHref="/r1/demotype"
+          orderHref="#order"
+        />
       </div>
-    </section>
+    </main>
   );
 }
