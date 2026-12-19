@@ -51,6 +51,8 @@ export default function Page() {
             whatsappNumber="916296845688"
             className="w-full sm:w-auto"
           />
+          <BottomProofStrip whatsappNumber="916296845688" />
+          
         </div>
       </div>
     </main>
