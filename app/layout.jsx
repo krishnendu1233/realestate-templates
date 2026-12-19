@@ -18,7 +18,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
       <body className="font-sans bg-[#050606] text-[#f4f4f5]">
-        {children}
+      <body className="min-h-screen bg-slate-50">
+        <NavigationShell>{children}</NavigationShell>
       </body>
     </html>
   );
