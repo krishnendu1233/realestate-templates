@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
-
 import { HERO_COPY } from "@/data/webinfo";
 
-export function Hero() {
+export default function Hero() {
   return (
     <section className="bg-[#050606] text-[#f4f4f5] py-24 px-6">
       <div className="mx-auto max-w-4xl">
