@@ -1,101 +1,51 @@
 import Link from "next/link";
 
 export default function PreviewBox({
-  title = "R1 Demo",
-  summary = "Clean real-estate showcase layout with lead capture.",
-  imageUrl = "",
-  imageAlt = "Template preview",
-  type = "Landing + Listings",
-  page = "1 Page",
-  price = "$499",
-  demoHref = "/r1/demotype",
+  title = "R1 — Agent & Listing Vault",
+  summary = "Built for property showcases, inquiry capture, and fast 7-day launch.",
+  type = "Real Estate",
+  page = "5 Pages",
+  price = "₹10,000",
+  demoHref = "/r1",
   onOrder,
-  orderHref = "#order",
+  orderHref = "/order",
 }) {
   return (
-    <div className="border border-zinc-800 bg-[#050606] p-4 text-[#f4f4f5] sm:p-5">
-      {/* Top row: 16:9 preview + summary */}
-      <div className="grid gap-4 md:grid-cols-[1.45fr_1fr] md:items-start">
-        <div className="relative aspect-[16/9] w-full overflow-hidden border border-zinc-800 bg-zinc-950">
-          {imageUrl ? (
-            <img
-              src={imageUrl}
-              alt={imageAlt}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col justify-between p-4">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                Preview Canvas
-              </span>
-              <span className="text-sm font-medium text-zinc-300">
-                {title}
-              </span>
-            </div>
-          )}
-
-          <Link
-            href={demoHref}
-            className="absolute left-3 top-3 inline-flex items-center border border-[#39ff14] bg-[#050606]/90 px-2.5 py-1 text-xs font-semibold text-[#39ff14] transition hover:bg-[#39ff14] hover:text-[#050606]"
-          >
-            Preview
-          </Link>
+    <div className="border border-zinc-900 bg-zinc-950/60 p-4 text-[#f4f4f5]">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-base font-semibold tracking-tight">{title}</h2>
+          <p className="mt-1 text-sm text-zinc-400">{summary}</p>
         </div>
-
-        <div className="flex flex-col justify-between gap-3 pt-1">
-          <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#39ff14]">
-              Template Spec
-            </p>
-            <h2 className="mt-1 text-lg font-semibold tracking-tight">
-              {title}
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400">{summary}</p>
-          </div>
-        </div>
+        <Link
+          href={demoHref}
+          className="shrink-0 text-xs font-medium text-[#39ff14] underline-offset-4 hover:underline"
+        >
+          Preview →
+        </Link>
       </div>
 
-      {/* Bottom row: Type, Page, Price + Order button */}
-      <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-zinc-800 pt-4 sm:grid-cols-4 sm:items-stretch">
-        <div className="border border-zinc-800 bg-zinc-950 px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-zinc-500">
-            Type
-          </div>
-          <div className="mt-0.5 text-sm font-medium text-[#f4f4f5]">
-            {type}
-          </div>
-        </div>
-
-        <div className="border border-zinc-800 bg-zinc-950 px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-zinc-500">
-            Page
-          </div>
-          <div className="mt-0.5 text-sm font-medium text-[#f4f4f5]">
-            {page}
-          </div>
-        </div>
-
-        <div className="border border-zinc-800 bg-zinc-950 px-3 py-2.5">
-          <div className="text-[11px] uppercase tracking-wider text-zinc-500">
-            Price
-          </div>
-          <div className="mt-0.5 text-sm font-semibold text-[#39ff14]">
-            {price}
-          </div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-900 pt-3 text-xs text-zinc-400">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>{type}</span>
+          <span aria-hidden="true">·</span>
+          <span>{page}</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-semibold text-[#f4f4f5]">{price}</span>
         </div>
 
         {onOrder ? (
           <button
             type="button"
             onClick={onOrder}
-            className="flex items-center justify-center border border-[#39ff14] bg-[#39ff14] px-4 py-2.5 text-sm font-semibold text-[#050606] transition hover:brightness-110"
+            className="border border-zinc-700 px-3 py-1.5 font-medium text-[#f4f4f5] transition hover:border-[#39ff14] hover:text-[#39ff14]"
           >
             Order
           </button>
         ) : (
           <Link
             href={orderHref}
-            className="flex items-center justify-center border border-[#39ff14] bg-[#39ff14] px-4 py-2.5 text-sm font-semibold text-[#050606] transition hover:brightness-110"
+            className="border border-zinc-700 px-3 py-1.5 font-medium text-[#f4f4f5] transition hover:border-[#39ff14] hover:text-[#39ff14]"
           >
             Order
           </Link>
