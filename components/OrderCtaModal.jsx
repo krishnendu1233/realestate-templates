@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 const DEFAULT_ADDONS = [
   { id: "logo", label: "Logo Design", price: 2500 },
-  { id: "language", label: "Extra Language (Hindi / Marathi)", price: 2000 },
+  { id: "language", label: "Extra Language (Hindi / Marathi / Bengali / Telgu)", price: 2000 },
 ];
 
 export default function OrderCtaModal({
