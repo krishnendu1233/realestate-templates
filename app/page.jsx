@@ -20,17 +20,10 @@ export default function Page() {
                 preserveAspectRatio="none"
               >
                 <path
-                  d="M2 10.5C58 4.5 148 3.5 218 8.5"
+                  d="M2 10.5C44 5.5 112 9.5 162 6.5C186 5.2 204 7.5 218 9"
                   stroke="currentColor"
-                  strokeWidth="3.5"
+                  strokeWidth="3"
                   strokeLinecap="round"
-                />
-                <path
-                  d="M12 12.5C82 8.5 156 8 208 11"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  opacity="0.65"
                 />
               </svg>
             </span>
