@@ -2,15 +2,15 @@ export default function BottomProofStrip({
   whatsappNumber = "916296845688",
 }) {
   const points = [
-    {
-      label: "Why a site beats forwards",
-      text: "One link holds RERA details, floor plans, and pricing so buyers trust you before calling.",
-    },
-    {
-      label: "How I help",
-      text: "I set up the layout, WhatsApp inquiry flow, and launch—you just send listings and photos.",
-    },
-  ];
+  {
+    label: "Why a site stops deal leakage",
+    text: "Buyers compare the same flat across portals and still doubt unverified PDFs. One clean link holds RERA numbers, floor plans, pricing, and location proof—so serious families and NRIs call with intent instead of bargaining on forwards.",
+  },
+  {
+    label: "How I take the load off your desk",
+    text: "You do not need to write copy, manage hosting, or chase designers. Share your active mandates, preferred call/WhatsApp flow, and photos whenever ready—I structure the pages, wire direct inquiries, and launch in about 7 days.",
+  },
+ ];
 
   const helpHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     "Hi, I want to know how your real estate website setup works for my listings."
