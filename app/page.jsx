@@ -4,6 +4,7 @@ import { useState } from "react";
 import RotatingSpecBox, { WEBSITE_TYPES } from "@/components/RotatingSpecBox";
 import OrderCtaModal from "@/components/OrderCtaModal";
 import { HERO_COPY } from "@/data/webinfo";
+import BottomProofStrip from "/components/BottomProofStrip.jsx";
 
 export default function Page() {
   const [activeType, setActiveType] = useState(WEBSITE_TYPES[0]);
