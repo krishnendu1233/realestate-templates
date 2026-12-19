@@ -7,11 +7,12 @@ export const BRAND_INFO = {
 };
 
 export const HERO_COPY = {
-  title: "Real-Estate Web Design, In",
-  highlight: "Just About 7 Days.",
+  title: "Stop chasing cold WhatsApp leads.",
+  highlight: "Own your listings.",
   subtitle:
-    "Increase Brand Trust, Buyers, Listings. High-converting sites for brokerages, developers, and agents—fast to launch and built for your brand ASAP.",
+    "Sites for Indian brokers that turn portals into direct calls—live in 7 days.",
 };
+
 
   
 
