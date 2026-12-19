@@ -9,10 +9,11 @@ export default function Page() {
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
         <div>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            <span className="box-decoration-clone bg-[#39ff14] px-2 py-0.5 text-[#050606]">
-              Real-Estate
-            </span>{" "}
             {HERO_COPY.title}
+            <span className="box-decoration-clone bg-[#39ff14] px-2 py-0.5 text-[#050606]">
+              {HERO_COPY.highlight}
+            </span>{" "}
+            
           </h1>
 
           <p className="mt-4 text-base text-zinc-400">
