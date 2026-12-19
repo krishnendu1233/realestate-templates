@@ -1,15 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050606;
+  --fg-chalk: #f4f4f5;
+  --accent-neon: #39ff14;
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   body {
-    background-color: #050606;
-    color: #f4f4f5;
+    background-color: var(--bg-obsidian);
+    color: var(--fg-chalk);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-neon);
+    color: var(--bg-obsidian);
   }
 }
 
