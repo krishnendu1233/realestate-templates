@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '919XXXXXXXXX'; // Replace with your number
+const WHATSAPP_NUMBER = '916296845688'; // Replace with your number
 
 export default function DemoBar({ code = 'R1', price = '₹10K' }) {
   const msg = `Hi! I'm checking out the ${code} (${price}) demo on KDserves and want to build a similar website.`;
