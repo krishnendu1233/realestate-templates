@@ -37,9 +37,7 @@ export default function Page() {
         <PreviewBox
           title="R1 — Agent & Listing Vault"
           summary="Built for property showcases, inquiry capture, and fast 7-day launch."
-          imageUrl="/previews/r1.png"
-          imageAlt="R1 real estate template preview"
-          type="Real Estate"
+          type="Simple Real Estate"
           page="5 Pages"
           price="₹10,000"
           demoHref="/r1"
