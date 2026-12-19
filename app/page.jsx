@@ -25,9 +25,9 @@ export default function Page() {
           imageUrl="/previews/r1.png"
           imageAlt="R1 real estate template preview"
           type="Real Estate"
-          page="3 Pages"
-          price="$599"
-          demoHref="/r1/demotype"
+          page="4 Pages"
+          price="10,000"
+          demoHref="/r1"
           orderHref="#order"
         />
       </div>
