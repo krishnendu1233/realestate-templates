@@ -10,7 +10,7 @@ export const HERO_COPY = {
   title: "Real-Estate Web Design, Increase Brand Trust, Buyers, Listings i just about 7 Days.",
   subtitle:
     "High-converting sites for brokerages, developers, and agents—fast to launch and built for your brand.",
-} as const;
+};
 
   
 
