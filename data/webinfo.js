@@ -5,7 +5,13 @@ export const BRAND_INFO = {
   logoUrl: "",
   logoAlt: "KD Serves logo",
 };
-
+const ORDER_CONFIG = {
+  label: "Start Your R1 Build",
+  packageName: "R1 — Broker Listing Page",
+  basePrice: 10000,
+  extraPagePrice: 2000,
+  maxExtraPages: 10,
+};
 export const HERO_COPY = {
   title: "Stop chasing cold WhatsApp leads.",
   highlight: "Own your listings.",
