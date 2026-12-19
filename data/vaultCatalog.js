@@ -1,7 +1,7 @@
 export const VAULT_CONTACT = {
   brandPrefix: 'KD',
   brandSuffix: 'serves',
-  whatsappNumber: '919XXXXXXXXX', // Placeholder — replace before client handoff
+  whatsappNumber: '916296845688', // Placeholder — replace before client handoff
 };
 
 export const VAULT_HERO_COPY = {
