@@ -1,8 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    './app/**/*.{js,jsx,ts,tsx,mdx}',
+    './navigation/**/*.{js,jsx,ts,tsx,mdx}',
+    './vault/**/*.{js,jsx,ts,tsx,mdx}',
+    './pricing/**/*.{js,jsx,ts,tsx,mdx}',
+    './data/**/*.{js,jsx,ts,tsx,mdx}',
+    './components/**/*.{js,jsx,ts,tsx,mdx}',
   ],
   theme: {
     extend: {},
