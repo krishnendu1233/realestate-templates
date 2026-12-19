@@ -9,18 +9,16 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: 'KDserves | Real Estate Web Vault',
-  description: 'Pick a real estate website template and launch fast.',
+  title: "KDserves | Real Estate Web Vault",
+  description: "Pick a real estate website template and launch fast.",
 };
-
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body className="font-sans bg-[#050606] text-[#f4f4f5]">
-      <body className="min-h-screen bg-slate-50">
+      <body className="min-h-screen font-sans bg-[#050606] text-[#f4f4f5] antialiased">
         <NavigationShell>{children}</NavigationShell>
       </body>
     </html>
   );
-
+}
