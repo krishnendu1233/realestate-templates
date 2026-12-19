@@ -53,7 +53,7 @@ export default function HomePage() {
       <section className="max-w-5xl mx-auto py-12 px-4">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold">Featured Properties</h2>
-          <Link href="/properties" className="text-emerald-700 font-medium text-sm">
+          <Link href="/r1/properties" className="text-emerald-700 font-medium text-sm">
             View All →
           </Link>
         </div>
