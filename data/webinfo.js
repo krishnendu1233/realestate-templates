@@ -6,6 +6,14 @@ export const BRAND_INFO = {
   logoAlt: "KD Serves logo",
 };
 
+export const HERO_COPY = {
+  title: "Real-Estate Web Design, Increase Brand Trust, Buyers, Listings i just about 7 Days.",
+  subtitle:
+    "High-converting sites for brokerages, developers, and agents—fast to launch and built for your brand.",
+} as const;
+
+  
+
 // Renameable demo routes (update labels or paths here without touching JSX)
 export const DEMO_ITEMS = [
   { id: "r1", label: "R1", href: "/demos/r1" },
