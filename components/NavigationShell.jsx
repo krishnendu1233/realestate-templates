@@ -11,7 +11,7 @@ export default function NavigationShell({ children }) {
   return (
     <>
       <Navbar
-        isMenuOpen={menuOpen}
+        isMenuOpen={menuOpenl
         onToggleMenu={() => setMenuOpen((prev) => !prev)}
       />
       <HamburgerMenu
