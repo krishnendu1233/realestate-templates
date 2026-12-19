@@ -1,4 +1,4 @@
-import './globals.css';
+import '@/app/(types)/r1/globals.css';
 import DemoBar from '@/components/DemoBar';
 import Navbar from '@/components/Navbar';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
