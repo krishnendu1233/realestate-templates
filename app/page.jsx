@@ -7,8 +7,8 @@ import BottomProofStrip from "@/components/BottomProofStrip";
 import { HERO_COPY } from "@/data/webinfo";
 
 export default function Page() {
-  const [activeType, setActiveType] = useState(WEBSITE_TYPES[0]);
-  const [isLocked, setIsLocked] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeType = WEBSITE_TYPES[activeIndex] || WEBSITE_TYPES[0];
 
   return (
     <main className="min-h-screen bg-[#050606] px-6 py-16 text-[#f4f4f5]">
@@ -44,11 +44,8 @@ export default function Page() {
           <div className="space-y-3">
             <RotatingSpecBox
               items={WEBSITE_TYPES}
-              intervalMs={2000}
-              selectedId={activeType.id}
-              isLocked={isLocked}
-              onLockChange={setIsLocked}
-              onSelectType={setActiveType}
+              activeIndex={activeIndex}
+              onChangeIndex={setActiveIndex}
             />
             <OrderCtaModal
               label={`Order ${activeType.id.toUpperCase()}`}
@@ -57,10 +54,9 @@ export default function Page() {
               packages={WEBSITE_TYPES}
               selectedPackageId={activeType.id}
               onSelectPackage={(pkg) => {
-                setActiveType(pkg);
-                setIsLocked(true);
+                const idx = WEBSITE_TYPES.findIndex((item) => item.id === pkg.id);
+                if (idx !== -1) setActiveIndex(idx);
               }}
-              onOpenModal={() => setIsLocked(true)}
               whatsappNumber="916296845688"
               className="w-full sm:w-auto"
             />
