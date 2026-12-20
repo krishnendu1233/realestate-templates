@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export const WEBSITE_TYPES = [
@@ -52,66 +51,33 @@ export const WEBSITE_TYPES = [
 
 export default function RotatingSpecBox({
   items = WEBSITE_TYPES,
-  intervalMs = 2000,
-  selectedId,
-  isLocked = false,
-  onSelectType,
-  onLockChange,
+  activeIndex = 0,
+  onChangeIndex,
 }) {
-  const [index, setIndex] = useState(0);
-  const [hovered, setHovered] = useState(false);
+  const safeIndex =
+    items.length > 0 ? ((activeIndex % items.length) + items.length) % items.length : 0;
+  const current = items[safeIndex] || items[0];
 
-  useEffect(() => {
-    if (!selectedId) return;
-    const found = items.findIndex((item) => item.id === selectedId);
-    if (found !== -1 && found !== index) setIndex(found);
-  }, [selectedId, items, index]);
+  const goPrev = () => {
+    const next = (safeIndex - 1 + items.length) % items.length;
+    onChangeIndex?.(next);
+  };
 
-  const current = items[index] || items[0];
-
-  useEffect(() => {
-    if (isLocked || hovered || items.length <= 1) return;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % items.length);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [isLocked, hovered, items.length, intervalMs]);
-
-  useEffect(() => {
-    if (current) onSelectType?.(current);
-  }, [current, onSelectType]);
-
-  const selectAt = (i) => {
-    setIndex(i);
-    onLockChange?.(true);
-    onSelectType?.(items[i]);
+  const goNext = () => {
+    const next = (safeIndex + 1) % items.length;
+    onChangeIndex?.(next);
   };
 
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="border border-zinc-900 bg-zinc-950/60 p-4 text-[#f4f4f5]"
-    >
+    <div className="border border-zinc-900 bg-zinc-950/60 p-4 text-[#f4f4f5]">
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-zinc-500">
             <span className="text-[#39ff14]">
-              {index + 1}/{items.length}
+              {safeIndex + 1}/{items.length}
             </span>
             <span>·</span>
-            <span>
-              {isLocked ? "Locked for order" : hovered ? "Paused" : "Auto 2s"}
-            </span>
-            {isLocked && (
-              <button
-                type="button"
-                onClick={() => onLockChange?.(false)}
-                className="ml-1 border border-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300 hover:border-[#39ff14] hover:text-[#39ff14]"
-              >
-                Resume auto
-              </button>
-            )}
+            <span>Manual</span>
           </div>
           <h2 className="mt-1 text-base font-semibold tracking-tight">
             {current.title}
@@ -145,21 +111,23 @@ export default function RotatingSpecBox({
           <span className="font-semibold text-[#f4f4f5]">{current.price}</span>
         </div>
 
-        <div className="flex items-center gap-1">
-          {items.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => selectAt(i)}
-              className={`h-6 px-2 text-[11px] transition ${
-                i === index
-                  ? "border border-[#39ff14] text-[#39ff14]"
-                  : "border border-zinc-800 text-zinc-500 hover:text-zinc-300"
-              }`}
-            >
-              {item.id.toUpperCase()}
-            </button>
-          ))}
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous website type"
+            className="h-7 w-8 border border-zinc-800 text-xs font-semibold text-[#f4f4f5] transition hover:border-[#39ff14] hover:text-[#39ff14]"
+          >
+            &lt;
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next website type"
+            className="h-7 w-8 border border-zinc-800 text-xs font-semibold text-[#f4f4f5] transition hover:border-[#39ff14] hover:text-[#39ff14]"
+          >
+            &gt;
+          </button>
         </div>
       </div>
     </div>
