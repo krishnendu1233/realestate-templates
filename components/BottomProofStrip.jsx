@@ -10,32 +10,30 @@ export default function BottomProofStrip({
       aria-label="Why Indian brokers need a website and how I help"
       className="mt-12 max-w-3xl space-y-5 border-t border-zinc-900 pt-8 text-[#f4f4f5]"
     >
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#39ff14]">
+      <p className="text-[11px] font-bold tracking-[0.2em] text-[#39ff14]">
         Why A Site, Not Just Forwards
       </p>
 
       <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-        Portals start conversations. Your own link closes trust.
+        Portals bring noise, not conviction. Your own link carries the weight.
       </h2>
 
       <p className="text-sm leading-7 text-zinc-300 sm:text-base">
-        Buyers compare the same flat across portals and still hesitate over
-        forwarded PDFs. When a serious family or NRI opens one clean page with
-        your RERA details, floor plans, pricing, and location context, they
-        stop bargaining like it is a rumor and call with real intent.
+        Most buyers already know the building before they say hello.
+        They see the same flat on three apps, get five forwarded brochures in a day,
+        and still aren't sure who actually has the mandate.
+        When a family—or an NRI checking late at night—opens one clean page with your RERA number,
+        clear floor plans, honest pricing, and nearby roads, the conversation warms up.
+        They stop grilling you like a rumor and start asking when they can visit.
       </p>
 
       <p className="text-sm leading-7 text-zinc-400 sm:text-base">
-        How I help is simple: you do not have to wrestle with layouts, hosting,
-        or inquiry forms. Send your active mandates, preferred WhatsApp flow,
-        and photos whenever ready—I structure the pages, wire direct calls, and
-        get you live in about seven days, then swap in fresh site shoots as
-        inventory moves.
+        You don't need to become a tech person to make that happen. You don't have to pick layouts, manage hosting, or figure out forms on your own. Just tell me which properties you're actively pushing, how you like calls and WhatsApp chats to come in, and share whatever photos you have today. I build the pages, hook up your number, and get you live in about a week—and when a unit closes or a fresh shoot arrives, we update it without starting over.
       </p>
 
       <p className="text-sm leading-7 text-zinc-300 sm:text-base">
-        Zero tech drama on your desk, and every lead stays in your own WhatsApp
-        instead of disappearing inside a portal inbox.{" "}
+        Start with one clean Indian mandate site first. Once your local pipeline is humming, the same foundation can expand later—extra languages, regional pages, or international buyer flows—without throwing away what you already built.
+        ​No agency talk, no homework after launch, and no inquiries sitting in someone else's inbox—just your name, your inventory, and buyers who already feel comfortable calling you.{" "}
         <a
           href={helpHref}
           target="_blank"
