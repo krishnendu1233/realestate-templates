@@ -4,6 +4,7 @@ import { useState } from "react";
 import RotatingSpecBox, { WEBSITE_TYPES } from "@/components/RotatingSpecBox";
 import OrderCtaModal from "@/components/OrderCtaModal";
 import BottomProofStrip from "@/components/BottomProofStrip";
+import SiteFooter from "@/components/SiteFooter";
 import { HERO_COPY } from "@/data/webinfo";
 
 export default function Page() {
@@ -64,6 +65,7 @@ export default function Page() {
         </div>
 
         <BottomProofStrip whatsappNumber="916296845688" />
+        <SiteFooter whatsappNumber="916296845688" />
       </div>
     </main>
   );
