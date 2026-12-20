@@ -4,17 +4,21 @@ import { useEffect, useMemo, useState } from "react";
 
 const DEFAULT_ADDONS = [
   { id: "logo", label: "Logo Design", price: 2500 },
-  { id: "language", label: "Extra Language (Hindi / Marathi / Bengali / Telgu)", price: 2000 },
+  { id: "language", label: "Extra Language (Hindi / Marathi / Bengali / Telugu)", price: 2000 },
 ];
 
 export default function OrderCtaModal({
   label = "Customize & Order",
   packageName = "R1 — Broker Listing Page",
   basePrice = 10000,
+  packages = [],
+  selectedPackageId,
+  onSelectPackage,
+  onOpenModal,
   extraPagePrice = 2000,
   maxExtraPages = 10,
   addons = DEFAULT_ADDONS,
-  whatsappNumber = "919876543210",
+  whatsappNumber = "916296845688",
   className = "",
 }) {
   const [open, setOpen] = useState(false);
@@ -32,6 +36,14 @@ export default function OrderCtaModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  const activePkg = useMemo(() => {
+    if (!packages.length) return { id: "custom", title: packageName, basePrice };
+    return packages.find((p) => p.id === selectedPackageId) || packages[0];
+  }, [packages, selectedPackageId, packageName, basePrice]);
+
+  const effectiveBasePrice = activePkg?.basePrice ?? basePrice;
+  const effectivePackageName = activePkg?.title ?? packageName;
+
   const toggleAddon = (id) => {
     setSelectedAddons((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -45,8 +57,8 @@ export default function OrderCtaModal({
 
   const totalPrice = useMemo(() => {
     const addonsTotal = selectedAddonLabels.reduce((sum, a) => sum + a.price, 0);
-    return basePrice + addonsTotal + extraPages * extraPagePrice;
-  }, [selectedAddonLabels, basePrice, extraPages, extraPagePrice]);
+    return effectiveBasePrice + addonsTotal + extraPages * extraPagePrice;
+  }, [selectedAddonLabels, effectiveBasePrice, extraPages, extraPagePrice]);
 
   const formatINR = (amount) =>
     new Intl.NumberFormat("en-IN", {
@@ -64,8 +76,8 @@ export default function OrderCtaModal({
         : "- None";
 
     const message = [
-      `New Website Request: ${packageName}`,
-      `Base: ${formatINR(basePrice)}`,
+      `New Website Request: ${effectivePackageName}`,
+      `Base: ${formatINR(effectiveBasePrice)}`,
       `Extra Services:\n${addonLines}`,
       `Extra Pages: ${extraPages} (max ${maxExtraPages}, ${formatINR(extraPagePrice)}/page)`,
       `Estimated Total: ${formatINR(totalPrice)}`,
@@ -81,7 +93,10 @@ export default function OrderCtaModal({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          onOpenModal?.();
+          setOpen(true);
+        }}
         className={`inline-flex items-center justify-center border border-[#39ff14] bg-[#39ff14] px-5 py-3 text-sm font-semibold text-[#050606] transition hover:brightness-110 ${className}`}
       >
         {label}
@@ -97,10 +112,10 @@ export default function OrderCtaModal({
             <div className="flex items-start justify-between border-b border-zinc-800 pb-3">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#39ff14]">
-                  WhatsApp Order
+                  WhatsApp Order · Confirmed Selection
                 </p>
-                <h3 className="mt-0.5 text-lg font-semibold">{packageName}</h3>
-                <p className="text-xs text-zinc-400">Base: {formatINR(basePrice)}</p>
+                <h3 className="mt-0.5 text-lg font-semibold">{effectivePackageName}</h3>
+                <p className="text-xs text-zinc-400">Base: {formatINR(effectiveBasePrice)}</p>
               </div>
               <button
                 type="button"
@@ -113,6 +128,32 @@ export default function OrderCtaModal({
             </div>
 
             <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+              {packages.length > 0 && (
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="package-select"
+                    className="block text-xs uppercase tracking-wider text-zinc-400"
+                  >
+                    Confirm Website Type
+                  </label>
+                  <select
+                    id="package-select"
+                    value={activePkg.id}
+                    onChange={(e) => {
+                      const picked = packages.find((p) => p.id === e.target.value);
+                      if (picked) onSelectPackage?.(picked);
+                    }}
+                    className="w-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-[#f4f4f5] focus:border-[#39ff14] focus:outline-none"
+                  >
+                    {packages.map((pkg) => (
+                      <option key={pkg.id} value={pkg.id}>
+                        {pkg.title} ({pkg.price})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               <div className="space-y-2">
                 <div className="text-xs uppercase tracking-wider text-zinc-400">
                   Extra Services
