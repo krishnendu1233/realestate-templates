@@ -1,53 +1,50 @@
 export default function BottomProofStrip({
   whatsappNumber = "916296845688",
 }) {
-  const points = [
-  {
-    label: "Why a site stops deal leakage",
-    text: "Buyers compare the same flat across portals and still doubt unverified PDFs. One clean link holds RERA numbers, floor plans, pricing, and location proof—so serious families and NRIs call with intent instead of bargaining on forwards.",
-  },
-  {
-    label: "How I take the load off your desk",
-    text: "You do not need to write copy, manage hosting, or chase designers. Share your active mandates, preferred call/WhatsApp flow, and photos whenever ready—I structure the pages, wire direct inquiries, and launch in about 7 days.",
-  },
- ];
-
   const helpHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     "Hi, I want to know how your real estate website setup works for my listings."
   )}`;
 
   return (
-    <section
-      aria-label="Why a website and how I help"
-      className="mt-8 border-t border-zinc-900 pt-5 text-[#f4f4f5]"
+    <article
+      aria-label="Why Indian brokers need a website and how I help"
+      className="mt-12 max-w-3xl space-y-5 border-t border-zinc-900 pt-8 text-[#f4f4f5]"
     >
-      <div className="grid gap-3 sm:grid-cols-2">
-        {points.map((item) => (
-          <div
-            key={item.label}
-            className="border border-zinc-900 bg-zinc-950/60 p-3.5"
-          >
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#39ff14]">
-              {item.label}
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-              {item.text}
-            </p>
-          </div>
-        ))}
-      </div>
+      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#39ff14]">
+        Why A Site, Not Just Forwards
+      </p>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-        <span>No tech setup on your side—swap in real property photos whenever ready.</span>
+      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        Portals start conversations. Your own link closes trust.
+      </h2>
+
+      <p className="text-sm leading-7 text-zinc-300 sm:text-base">
+        Buyers compare the same flat across portals and still hesitate over
+        forwarded PDFs. When a serious family or NRI opens one clean page with
+        your RERA details, floor plans, pricing, and location context, they
+        stop bargaining like it is a rumor and call with real intent.
+      </p>
+
+      <p className="text-sm leading-7 text-zinc-400 sm:text-base">
+        How I help is simple: you do not have to wrestle with layouts, hosting,
+        or inquiry forms. Send your active mandates, preferred WhatsApp flow,
+        and photos whenever ready—I structure the pages, wire direct calls, and
+        get you live in about seven days, then swap in fresh site shoots as
+        inventory moves.
+      </p>
+
+      <p className="text-sm leading-7 text-zinc-300 sm:text-base">
+        Zero tech drama on your desk, and every lead stays in your own WhatsApp
+        instead of disappearing inside a portal inbox.{" "}
         <a
           href={helpHref}
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium text-[#39ff14] underline-offset-4 hover:underline"
         >
-          Ask on WhatsApp →
+          Ask how the setup fits your mandates →
         </a>
-      </div>
-    </section>
+      </p>
+    </article>
   );
 }
