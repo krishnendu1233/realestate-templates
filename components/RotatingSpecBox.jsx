@@ -53,34 +53,44 @@ export const WEBSITE_TYPES = [
 export default function RotatingSpecBox({
   items = WEBSITE_TYPES,
   intervalMs = 2000,
+  selectedId,
+  isLocked = false,
   onSelectType,
+  onLockChange,
 }) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  useEffect(() => {
+    if (!selectedId) return;
+    const found = items.findIndex((item) => item.id === selectedId);
+    if (found !== -1 && found !== index) setIndex(found);
+  }, [selectedId, items, index]);
 
   const current = items[index] || items[0];
 
   useEffect(() => {
-    if (paused || items.length <= 1) return;
+    if (isLocked || hovered || items.length <= 1) return;
     const timer = setInterval(() => {
-      setIndex((prev) => {
-        const next = (prev + 1) % items.length;
-        onSelectType?.(items[next]);
-        return next;
-      });
+      setIndex((prev) => (prev + 1) % items.length);
     }, intervalMs);
     return () => clearInterval(timer);
-  }, [paused, items, intervalMs, onSelectType]);
+  }, [isLocked, hovered, items.length, intervalMs]);
+
+  useEffect(() => {
+    if (current) onSelectType?.(current);
+  }, [current, onSelectType]);
 
   const selectAt = (i) => {
     setIndex(i);
+    onLockChange?.(true);
     onSelectType?.(items[i]);
   };
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       className="border border-zinc-900 bg-zinc-950/60 p-4 text-[#f4f4f5]"
     >
       <div className="flex items-start justify-between gap-4">
@@ -90,7 +100,18 @@ export default function RotatingSpecBox({
               {index + 1}/{items.length}
             </span>
             <span>·</span>
-            <span>{paused ? "Paused" : "Auto 2s"}</span>
+            <span>
+              {isLocked ? "Locked for order" : hovered ? "Paused" : "Auto 2s"}
+            </span>
+            {isLocked && (
+              <button
+                type="button"
+                onClick={() => onLockChange?.(false)}
+                className="ml-1 border border-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300 hover:border-[#39ff14] hover:text-[#39ff14]"
+              >
+                Resume auto
+              </button>
+            )}
           </div>
           <h2 className="mt-1 text-base font-semibold tracking-tight">
             {current.title}
