@@ -1,12 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import HamburgerMenu from "./HamburgerMenu";
 import { DEMO_ITEMS } from "@/data/webinfo";
 
 export default function NavigationShell({ children }) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const isR1Demo = pathname === "/r1" || pathname?.startsWith("/r1/");
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  if (isR1Demo) {
+    return <>{children}</>;
+  }
 
   return (
     <>
