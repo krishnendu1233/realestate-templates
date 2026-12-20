@@ -26,11 +26,14 @@ export default function R1Navbar() {
           <Link href="/r1" className="transition hover:text-gray-950">
             Home
           </Link>
-          <Link href="/r1#properties" className="transition hover:text-gray-950">
+          <Link href="/r1/properties" className="transition hover:text-gray-950">
             Properties
           </Link>
-          <Link href="/r1#contact" className="transition hover:text-gray-950">
+          <Link href="/r1/contacts" className="transition hover:text-gray-950">
             Contact
+          </Link>
+          <Link href="/r1/about" className="transition hover:text-gray-950">
+            About
           </Link>
         </nav>
       </div>
