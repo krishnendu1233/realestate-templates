@@ -4,7 +4,7 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
-const MICRO_MARKETS = [
+export const MICRO_MARKETS = [
   {
     id: "transit-core",
     name: "Transit Core",
@@ -12,9 +12,18 @@ const MICRO_MARKETS = [
     commute: "18–25 min to CBD · 6 min walk to metro",
     yieldNote: "~3.8–4.4% gross rental yield; fast tenant turnover",
     tradeOff: "Higher per-sq.-ft. cost; smaller floor plates",
+    plotIntel: {
+      typicalSizes: "1,200–2,400 sq. ft. (rare infill parcels)",
+      roadWidth: "30–40 ft. municipal tar road",
+      zoningFar: "Mixed / High-density residential · FAR ~2.0–2.75",
+      utilities: " Underground power, municipal water & sewer ready",
+      approvals: "Check mutation, encumbrance, and heritage/TOD caps",
+      horizon: "3–5 yrs (redevelopment or rental build)",
+    },
     sampleUnits: [
       { title: "2BHK Corner Flat", meta: "1,080 sq. ft. · Ready", price: "₹88L" },
       { title: "3BHK High-Floor", meta: "1,460 sq. ft. · Lift", price: "₹1.32Cr" },
+      { title: "Infill Corner Plot", meta: "1,500 sq. ft. · 30ft road · Clear title", price: "₹1.38Cr" },
     ],
   },
   {
@@ -24,9 +33,19 @@ const MICRO_MARKETS = [
     commute: "30–40 min via expressway · arterial bus link",
     yieldNote: "~4.2–5.0% yield on furnished 2BHKs near offices",
     tradeOff: "Active infra work on side roads; car helps",
+    plotIntel: {
+      typicalSizes: "1,500–3,600 sq. ft. (plotted layouts)",
+      roadWidth: "24–40 ft. internal layout roads",
+      zoningFar: "Residential plotted · FAR ~1.5–2.0",
+      utilities: "Transformer nearby; borewell common, pipeline phasing",
+      approvals: "Verify land-use conversion, layout sanction & drainage NOC",
+      horizon: "5–7 yrs (infra catch-up play)",
+    },
     sampleUnits: [
       { title: "2BHK Garden View", meta: "960 sq. ft. · Q3 Handover", price: "₹56L" },
       { title: "3BHK Duplex Unit", meta: "1,380 sq. ft. · Parking", price: "₹84L" },
+      { title: "Layout Residential Plot", meta: "1,800 sq. ft. · West-facing · Corner", price: "₹64L" },
+      { title: "Service-Road Plot", meta: "2,200 sq. ft. · Gated block", price: "₹79L" },
     ],
   },
   {
@@ -36,12 +55,42 @@ const MICRO_MARKETS = [
     commute: "35–50 min to core · school belt nearby",
     yieldNote: "Appreciation-led; lower immediate rental yield",
     tradeOff: "Fewer resale comps; longer holding horizon",
+    plotIntel: {
+      typicalSizes: "2,400–6,000+ sq. ft. (estate & villa plots)",
+      roadWidth: "30–60 ft. tree-lined avenues",
+      zoningFar: "Low-density residential · FAR ~1.0–1.5",
+      utilities: "STP/rainwater rules apply; verify fiber & backup power",
+      approvals: "Check boundary survey stones, setback norms & HOA covenants",
+      horizon: "7–10+ yrs (custom build / legacy hold)",
+    },
     sampleUnits: [
       { title: "East-Facing Plot", meta: "2,400 sq. ft. · Gated", price: "₹1.25Cr" },
       { title: "4BHK Independent Villa", meta: "2,850 sq. ft. · Lawn", price: "₹2.40Cr" },
+      { title: "Park-Backing Estate Plot", meta: "4,000 sq. ft. · 45ft frontage", price: "₹2.15Cr" },
+    ],
+  },
+  {
+    id: "peri-urban-landbank",
+    name: "Peri-Urban Landbank",
+    priceBand: "₹22L – ₹58L",
+    commute: "45–65 min · ring-road / logistics spillover",
+    yieldNote: "Near-zero rental yield; lease/agri-caretaker buffer",
+    tradeOff: "Highest liquidity risk; unverified broker claims common",
+    plotIntel: {
+      typicalSizes: "3,600–10,890 sq. ft. (gunta / bigha / acre splits)",
+      roadWidth: "16–30 ft. rural/connector access (confirm right-of-way)",
+      zoningFar: "Transition / agricultural-adjacent · confirm master plan",
+      utilities: "Off-grid solar & borewell typical; check flood contour",
+      approvals: "30-yr chain-of-title audit, ceiling/tenant laws & survey map",
+      horizon: "8–12+ yrs (speculative / phased exit)",
+    },
+    sampleUnits: [
+      { title: "Highway-Link Parcel", meta: "4,800 sq. ft. · Clear approach", price: "₹34L" },
+      { title: "Farmlet Corner Plot", meta: "8,500 sq. ft. · Fenced · Bore", price: "₹52L" },
     ],
   },
 ];
+
 
 function ListingsContent() {
   const searchParams = useSearchParams();
@@ -61,7 +110,7 @@ function ListingsContent() {
     <main className="min-h-screen bg-[#FAF8F5] text-[#201515]">
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5DFD7] bg-white px-5 py-3.5">
         <Link
-          href="/r2"
+          href="/r3"
           className="text-sm font-semibold text-[#201515] hover:text-[#FF4F00]"
         >
           ← Back to Get My Reality
