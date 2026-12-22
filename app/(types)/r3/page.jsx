@@ -65,7 +65,7 @@ export default function R2RealEstatePage() {
           </Link>
 
           <Link
-            href="/listings"
+            href={`/r2/listings?zone=${zone.id}`}
             className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#201515] bg-white px-5 text-[15px] font-semibold text-[#201515] transition hover:bg-[#F7F4F0]"
           >
             <BuildingIcon />
