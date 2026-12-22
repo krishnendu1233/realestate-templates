@@ -8,7 +8,7 @@ export default function R2RealEstatePage() {
       {/* Sticky Mobile Header */}
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E5DFD7] bg-white px-5 py-3.5">
         <Link
-          href="/"
+          href="/r3"
           className="inline-flex items-baseline text-2xl font-extrabold tracking-tight text-[#201515]"
           aria-label="Get My Reality home"
         >
@@ -18,7 +18,7 @@ export default function R2RealEstatePage() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/listings"
+            href="/r3/listings"
             className="rounded-md bg-[#FF4F00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#E64600]"
           >
             See listings
@@ -65,7 +65,7 @@ export default function R2RealEstatePage() {
           </Link>
 
           <Link
-            href={`/r2/listings?zone=${zone.id}`}
+            href="/r2/listings"
             className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#201515] bg-white px-5 text-[15px] font-semibold text-[#201515] transition hover:bg-[#F7F4F0]"
           >
             <BuildingIcon />
