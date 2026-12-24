@@ -13,7 +13,7 @@ export default function R2RealEstatePage() {
           aria-label="Get My Reality home"
         >
           <span className="mr-0.5 inline-block h-[3px] w-3.5 translate-y-[-3px] bg-[#FF4F00]" />
-          <span>get my reality</span>
+          <span>Bani Realtors</span>
         </Link>
 
         <div className="flex items-center gap-3">
@@ -25,7 +25,7 @@ export default function R2RealEstatePage() {
           </Link>
 
           <button
-            type="button"
+            href="/r3/listings"
             aria-label="Open menu"
             className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-md text-[#201515] hover:bg-[#F3EFEA]"
           >
